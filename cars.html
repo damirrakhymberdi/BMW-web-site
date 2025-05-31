@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMW Models</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Tektur:wght@400..900&display=swap');
+
+        :root {
+            --bmw-blue: #0066cc;
+            --bmw-dark: #1a1a1a;
+            --bmw-darker: #0f0f0f;
+            --bmw-light: #f0f0f0;
+            --bmw-gray: #333333;
+            --bmw-light-gray: #666666;
+        }
+
+
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+
+            font-family: "Tektur", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 300;
+            font-style: normal;
+            font-variation-settings:
+                "wdth" 100;
+        }
+
+        body {
+            background-color: var(--bmw-darker);
+            color: var(--bmw-light);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            width: 100%;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .bmw-logo {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #0066cc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-menu li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .nav-menu li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 50%;
+            background-color: #0066cc;
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-menu li a:hover::after {
+            width: 100%;
+        }
+
+        .nav-menu li a:hover {
+            color: #0066cc;
+            transform: translateY(-2px);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary {
+            background: #0066cc;
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 102, 204, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: #0052a3;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 102, 204, 0.5);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .btn-secondary:hover {
+            border-color: white;
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-3px);
+        }
+
+        /* Бургер кнопкасы (әр уақытта көрсетілмейді) */
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            flex-direction: column;
+            width: 30px;
+            height: 30px;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .burger-line {
+            width: 25px;
+            height: 3px;
+            background: white;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu-toggle.active .burger-line:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .mobile-menu-toggle.active .burger-line:nth-child(2) {
+            opacity: 0;
+        }
+
+        .mobile-menu-toggle.active .burger-line:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -6px);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+
+        }
+
+        .page-title {
+            text-align: center;
+            padding: 40px 0;
+            background: var(--bmw-dark);
+            background-image: url(videos/vecteezy_ai-generated-the-car-is-parked-on-the-side-of-the-road-at_42730621.mp4);
+        }
+
+        .page-title h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: var(--bmw-light);
+        }
+
+        .page-title p {
+            color: var(--bmw-light-gray);
+            font-size: 1.1rem;
+        }
+
+        .filter-section {
+            background: var(--bmw-dark);
+            padding: 20px 0;
+        }
+
+        .filter-section .container {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 20px;
+            background: var(--bmw-gray);
+            border: 1px solid var(--bmw-light-gray);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: var(--bmw-light);
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--bmw-blue);
+            color: white;
+            border-color: var(--bmw-blue);
+        }
+
+        .search-box {
+            padding: 8px 15px;
+            border: 1px solid var(--bmw-light-gray);
+            border-radius: 20px;
+            min-width: 250px;
+            background: var(--bmw-gray);
+            color: var(--bmw-light);
+        }
+
+        .search-box::placeholder {
+            color: var(--bmw-light-gray);
+        }
+
+        .cars-container {
+            background: var(--bmw-darker);
+            padding: 40px 0;
+        }
+
+        .cars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .car-card {
+            background: var(--bmw-dark);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid var(--bmw-gray);
+        }
+
+        .car-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+        }
+
+        .car-image {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .car-info {
+            padding: 20px;
+        }
+
+        .car-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--bmw-light);
+        }
+
+        .car-specs {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            color: var(--bmw-light-gray);
+        }
+
+        .car-spec {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .car-price {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--bmw-blue);
+            margin-bottom: 15px;
+        }
+
+        .car-description {
+            color: var(--bmw-light-gray);
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .view-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background: var(--bmw-blue);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        .view-btn:hover {
+            background: #004c99;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background: var(--bmw-dark);
+            width: 90%;
+            max-width: 800px;
+            margin: 50px auto;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--bmw-gray);
+        }
+
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--bmw-gray);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--bmw-gray);
+        }
+
+        .modal-header h2 {
+            color: var(--bmw-light);
+        }
+
+        .close-modal {
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--bmw-light);
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .main-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .spec-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--bmw-gray);
+        }
+
+        .spec-name {
+            color: var(--bmw-light-gray);
+        }
+
+        .spec-value {
+            font-weight: bold;
+            color: var(--bmw-light);
+        }
+
+        /* Footer Styles */
+        .footer {
+            background: var(--bmw-darker);
+            color: var(--bmw-light);
+            padding: 50px 0 20px;
+            border-top: 2px solid var(--bmw-gray);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .footer-section h3 {
+            color: var(--bmw-blue);
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        .footer-section p {
+            color: var(--bmw-light-gray);
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section ul li a {
+            color: var(--bmw-light-gray);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section ul li a:hover {
+            color: var(--bmw-blue);
+        }
+
+        .footer-logo {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .footer-logo img {
+            filter: brightness(0) invert(1);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icon {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: var(--bmw-gray);
+            color: var(--bmw-light);
+            text-align: center;
+            line-height: 40px;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            background: var(--bmw-blue);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid var(--bmw-gray);
+            text-align: center;
+            color: var(--bmw-light-gray);
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 15px 20px;
+            }
+
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background: rgba(0, 0, 0, 0.9);
+                flex-direction: column;
+                padding: 20px 0;
+                backdrop-filter: blur(10px);
+                z-index: 999;
+                animation: fadeIn 0.3s ease;
+            }
+
+            @keyframes fadeIn {
+                from {
+                    opacity: 0;
+                    transform: translateY(-20px);
+                }
+
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .nav-menu li {
+                margin: 10px 0;
+                text-align: center;
+            }
+
+            .mobile-menu-toggle {
+                display: flex;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .auth-buttons {
+                display: none;
+            }
+
+            .cars-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+
+            .filter-section .container {
+                flex-direction: column;
+            }
+
+            .specs-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="logo">
+            <img src="images/icons8-bmw-30.png" alt="">
+        </div>
+
+        <nav>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="cars.html">Cars / Models</a></li>
+                <li><a href="offers.html">Offers</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+
+                <a href="#" class="btn btn-secondary"
+                    style="height: 30px; display: flex; flex-direction: column; align-items: center; justify-content: center;">Sign
+                    In</a>
+
+            </ul>
+        </nav>
+
+
+
+        <button class="mobile-menu-toggle" onclick="toggleMenu()">
+            <div class="burger-line"></div>
+            <div class="burger-line"></div>
+            <div class="burger-line"></div>
+        </button>
+    </header>
+    <section class="page-title">
+        <div class="container">
+            <h1>BMW Model Range</h1>
+            <p>Discover the perfect BMW for your lifestyle</p>
+        </div>
+    </section>
+
+    <section class="filter-section">
+        <div class="container">
+            <div class="filter-buttons">
+                <button class="filter-btn active" onclick="filterCars('all')">All Models</button>
+                <button class="filter-btn" onclick="filterCars('sedan')">Sedan</button>
+                <button class="filter-btn" onclick="filterCars('suv')">SUV</button>
+                <button class="filter-btn" onclick="filterCars('coupe')">Coupe</button>
+                <button class="filter-btn" onclick="filterCars('electric')">Electric</button>
+            </div>
+            <input type="text" class="search-box" placeholder="Search models..." oninput="searchCars()">
+        </div>
+    </section>
+
+    <section class="cars-container">
+        <div class="container">
+            <div class="cars-grid" id="carsGrid">
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal for car details -->
+    <div class="modal" id="carModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">BMW M5</h2>
+                <span class="close-modal" onclick="closeModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <img src="https://www.bmwusa.com/content/dam/bmw/common/all-models/m-series/m5-sedan/2023/overview/bmw-5-series-m5-cs-sp-desktop.jpg"
+                    alt="BMW M5" class="main-image" id="modalMainImage">
+
+                <div class="specs-grid">
+                    <div class="spec-item">
+                        <span class="spec-name">Engine:</span>
+                        <span class="spec-value">4.4L V8 Twin-Turbo</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-name">Horsepower:</span>
+                        <span class="spec-value">617 HP</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-name">0-60 mph:</span>
+                        <span class="spec-value">3.1 seconds</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-name">Top Speed:</span>
+                        <span class="spec-value">190 mph</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-name">Transmission:</span>
+                        <span class="spec-value">8-Speed Automatic</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-name">Drivetrain:</span>
+                        <span class="spec-value">AWD</span>
+                    </div>
+                </div>
+
+                <p id="modalDescription">The BMW M5 CS represents the pinnacle of BMW's performance sedan engineering.
+                    With its 617-horsepower twin-turbo V8 engine, advanced all-wheel drive system, and track-focused
+                    chassis tuning, the M5 CS delivers supercar performance with everyday practicality.</p>
+
+
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="footer-logo">
+                    <img src="images/icons8-bmw-30.png" style="width: 8%; margin-bottom: 15px;" alt="">
+                    <h3 style="margin-top: 0px;">BMW Kazakhstan</h3>
+                </div>
+                <p>The Ultimate Driving Machine. Experience the perfect combination of luxury, performance, and
+                    innovation.</p>
+                <div class="social-icons">
+                    <a href="#" class="social-icon">📘</a>
+                    <a href="#" class="social-icon">📷</a>
+                    <a href="#" class="social-icon">🐦</a>
+                    <a href="#" class="social-icon">📺</a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h3>Services</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="cars.html">Cars / Models</a></li>
+                    <li><a href="offers.html">Offers</a></li>
+
+                    <li><a href="about.html">About us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <p>📍 Almaty, Kazakhstan<br>
+                    Al-Farabi Avenue, 123</p>
+                <p>📞 +7 (727) 123-45-67</p>
+                <p>✉️ info@bmw-almaty.kz</p>
+                <p>🕒 Mon-Fri: 9:00-19:00<br>
+                    Sat-Sun: 10:00-18:00</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 BMW Kazakhstan. All rights reserved. | Privacy Policy | Terms of Service</p>
+        </div>
+    </footer>
+
+    <script>
+        // Sample car data
+
+        function toggleMenu() {
+            const navMenu = document.querySelector('.nav-menu');
+            const mobileToggle = document.querySelector('.mobile-menu-toggle');
+
+            navMenu.classList.toggle('active');
+            mobileToggle.classList.toggle('active');
+        }
+        const cars = [
+            {
+                id: 1,
+                name: "BMW M5 Competition",
+                type: "sedan",
+                price: "$108,900",
+                image: "https://avatars.mds.yandex.net/i?id=4b7aa0d9debb0f25845b8b2d1aed15c38c2d711c-9065891-images-thumbs&n=13",
+                specs: {
+                    engine: "4.4L V8 Twin-Turbo",
+                    power: "617 HP",
+                    acceleration: "3.1s 0-60 mph",
+                    topspeed: "190 mph"
+                },
+                description: "The ultimate performance sedan with track-ready capabilities and luxury amenities."
+            },
+            {
+                id: 2,
+                name: "BMW X5 M Competition",
+                type: "suv",
+                price: "$122,800",
+                image: "https://i.pinimg.com/originals/ea/94/1b/ea941b26ad66dafa7a66ae6eec2bfaa4.png",
+                specs: {
+                    engine: "4.4L V8 Twin-Turbo",
+                    power: "617 HP",
+                    acceleration: "3.7s 0-60 mph",
+                    topspeed: "177 mph"
+                },
+                description: "High-performance SUV that combines racetrack agility with everyday versatility."
+            },
+            {
+                id: 3,
+                name: "BMW M4 Competition",
+                type: "coupe",
+                price: "$78,800",
+                image: "https://i.pinimg.com/736x/67/e8/ef/67e8efc60881f3ab396e26c29e8fd71a.jpg",
+                specs: {
+                    engine: "3.0L Twin-Turbo I6",
+                    power: "503 HP",
+                    acceleration: "3.7s 0-60 mph",
+                    topspeed: "180 mph"
+                },
+                description: "A bold coupe with track-inspired performance and head-turning design."
+            },
+            {
+                id: 4,
+                name: "BMW i7",
+                type: "electric",
+                price: "$119,300",
+                image: "https://avatars.dzeninfra.ru/get-zen_doc/271828/pub_6724c148099c1964f3a81119_6724c3c69bb92d3af888c394/scale_1200",
+                specs: {
+                    engine: "Dual Electric Motors",
+                    power: "536 HP",
+                    acceleration: "4.5s 0-60 mph",
+                    range: "318 miles"
+                },
+                description: "The all-electric luxury sedan that redefines innovation and comfort."
+            },
+            {
+                id: 5,
+                name: "BMW 330i",
+                type: "sedan",
+                price: "$43,800",
+                image: "https://avatars.dzeninfra.ru/get-zen_doc/271828/pub_66d8f4cc08976b16db045267_66d8f5656008f771a09c2721/scale_1200",
+                specs: {
+                    engine: "2.0L Turbo I4",
+                    power: "255 HP",
+                    acceleration: "5.6s 0-60 mph",
+                    topspeed: "130 mph"
+                },
+                description: "The sporty and sophisticated sedan that started it all."
+            },
+            {
+                id: 6,
+                name: "BMW X7",
+                type: "suv",
+                price: "$78,850",
+                image: "https://avatars.mds.yandex.net/i?id=ccd6a7ba3dfeee0455cfba863c07124c8c9b32f2-5561909-images-thumbs&n=13",
+                specs: {
+                    engine: "3.0L Turbo I6",
+                    power: "375 HP",
+                    acceleration: "5.8s 0-60 mph",
+                    topspeed: "130 mph"
+                },
+                description: "The largest and most luxurious BMW SUV with three rows of seating."
+            }
+        ];
+
+        // Initialize the page with all cars
+        document.addEventListener('DOMContentLoaded', function () {
+            renderCars(cars);
+        });
+
+        // Render cars to the grid
+        function renderCars(carsToRender) {
+            const carsGrid = document.getElementById('carsGrid');
+            carsGrid.innerHTML = '';
+
+            carsToRender.forEach(car => {
+                const carCard = document.createElement('div');
+                carCard.className = 'car-card';
+                carCard.innerHTML = `
+                    <img src="${car.image}" alt="${car.name}" class="car-image">
+                    <div class="car-info">
+                        <h3 class="car-title">${car.name}</h3>
+                        <div class="car-specs">
+                            <div class="car-spec">⚡ ${car.specs.power}</div>
+                            <div class="car-spec">🚀 ${car.specs.acceleration}</div>
+                        </div>
+                        <div class="car-price">${car.price}</div>
+                        <p class="car-description">${car.description}</p>
+                        <a href="#" class="view-btn" onclick="openModal(${car.id})">View Details</a>
+                    </div>
+                `;
+                carsGrid.appendChild(carCard);
+            });
+        }
+
+
+        function filterCars(type) {
+
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            if (type === 'all') {
+                renderCars(cars);
+            } else {
+                const filteredCars = cars.filter(car => car.type === type);
+                renderCars(filteredCars);
+            }
+        }
+
+
+        function searchCars() {
+            const searchTerm = event.target.value.toLowerCase();
+            const filteredCars = cars.filter(car =>
+                car.name.toLowerCase().includes(searchTerm)
+            );
+            renderCars(filteredCars);
+        }
+
+        // Modal functions
+        function openModal(carId) {
+            event.preventDefault();
+            const car = cars.find(c => c.id === carId);
+            if (!car) return;
+
+            document.getElementById('modalTitle').textContent = car.name;
+            document.getElementById('modalMainImage').src = car.image;
+            document.getElementById('modalDescription').textContent = car.description;
+
+            document.getElementById('carModal').style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('carModal').style.display = 'none';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function (event) {
+            const modal = document.getElementById('carModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+
+
+
+    </script>
+</body>
+
+</html>
